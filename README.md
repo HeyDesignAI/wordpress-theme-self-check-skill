@@ -1,8 +1,10 @@
 # WordPress Theme Self-Check
 
-A Codex skill by [HeyDesign AI](https://heydesign.ai) for preparing classic, block, and child themes for the WordPress.org Theme Directory.
+An agent skill by [HeyDesign AI](https://heydesign.ai) for preparing classic, block, and child themes for the WordPress.org Theme Directory.
 
-Use it before your first submission or when a reviewer sends a theme back. It helps you catch problems such as a ZIP that still contains yesterday's code, a missing font that browser fallback hides, or a mobile menu that overlaps the WordPress toolbar.
+Use it with any agent that supports the [Agent Skills](https://agentskills.io/) format, or [run the Python checker directly](#run-the-preflight-check-from-a-terminal). You can also follow the [manual review checklist](references/review-checklist.md) on your own.
+
+The checker can catch a stale ZIP or a missing font file. The hands-on review covers issues that only show up in WordPress, such as a mobile menu overlapping the admin toolbar.
 
 ## What it checks
 
@@ -14,35 +16,45 @@ Use it before your first submission or when a reviewer sends a theme back. It he
 | Licensing and translations | Asset sources, copyright notices, text domains, and coverage of the bundled translation template (POT) |
 | Reviewer feedback | Each reported issue, the relevant code, how to reproduce it, and evidence that a fix works |
 
-The [Python checker](scripts/preflight.py) runs offline with Python 3.9+ and the standard library. It never executes theme PHP. For a full review, give Codex access to a disposable WordPress installation, a browser, and the [Theme Check plugin](https://wordpress.org/plugins/theme-check/). The report should identify any checks that could not run.
+The [Python checker](scripts/preflight.py) runs offline with Python 3.9+ and the standard library. It never executes theme PHP. For a full review, use a disposable WordPress installation, a browser, and the [Theme Check plugin](https://wordpress.org/plugins/theme-check/). The report should identify any checks that could not run.
 
-## Install in Codex
+## Install the skill
 
-With Git installed, run these commands in a macOS, Linux, or WSL terminal to make the skill available across projects.
+Clone the repository into your agent's skills directory. Name the folder `wordpress-theme-self-check` to match the name in [SKILL.md](SKILL.md). Keep the `scripts/` and `references/` directories alongside it.
+
+Choose the command for your tool. These examples install the skill for your user account on macOS, Linux, or WSL.
+
+**[Claude Code](https://code.claude.com/docs/en/skills)**
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/HeyDesignAI/wordpress-theme-self-check-skill.git "$HOME/.claude/skills/wordpress-theme-self-check"
+```
+
+**[Codex CLI](https://developers.openai.com/codex/skills/)**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
 git clone https://github.com/HeyDesignAI/wordpress-theme-self-check-skill.git "$HOME/.agents/skills/wordpress-theme-self-check"
 ```
 
-The repository name ends in `-skill`. The installed folder and [skill name](SKILL.md) are both `wordpress-theme-self-check`. In Codex CLI, run `/skills` to find it. If it does not appear, restart Codex. See the [Codex skills guide](https://developers.openai.com/codex/skills/) for other installation locations.
+**Other compatible agents** can use the same files. Follow your tool's instructions for importing a local skill folder or selecting its skills directory. If the agent cannot run scripts, run the checker yourself and share the relevant findings.
 
-## Use it in Codex
+## Use the skill
 
-Open your theme project and paste one of the following prompts. Replace the example paths with your own.
+Open your theme project and select `wordpress-theme-self-check` in your agent. For example, type `/wordpress-theme-self-check` in Claude Code or `$wordpress-theme-self-check` in Codex CLI. Then try one of these prompts with your own paths.
 
 **Before submitting**
 
 ```text
-Use $wordpress-theme-self-check to audit ./dist/my-theme and
-./dist/my-theme.zip. Separate blockers from recommendations and
-list anything you could not verify. Leave the files unchanged.
+Audit ./dist/my-theme and ./dist/my-theme.zip. Leave the files unchanged.
+Separate blockers from recommendations and list anything you could not verify.
 ```
 
 **After reviewer feedback**
 
 ```text
-Use $wordpress-theme-self-check to address the feedback below.
+Address the feedback below.
 Reproduce each issue, fix confirmed problems, rebuild the ZIP,
 and show the retest results. Stop before uploading.
 
@@ -53,10 +65,16 @@ The skill defaults to an audit. It only edits files when asked. Uploading a them
 
 ## Run the preflight check from a terminal
 
-You can also use the checker without Codex. From your project root, point it at the directory you intend to package. Keep the ZIP and JSON report outside that directory.
+You only need Python 3.9+ and a copy of this repository. If you skipped the agent setup, run the following command from your project root to keep the checker outside the theme package.
 
 ```bash
-python3 "$HOME/.agents/skills/wordpress-theme-self-check/scripts/preflight.py" \
+git clone https://github.com/HeyDesignAI/wordpress-theme-self-check-skill.git ./tools/wordpress-theme-self-check
+```
+
+Run the check from the project root. If you already installed the skill, replace `./tools/wordpress-theme-self-check` with its installation path. Keep the ZIP and JSON report outside the theme directory.
+
+```bash
+python3 ./tools/wordpress-theme-self-check/scripts/preflight.py \
   ./dist/my-theme \
   --zip ./dist/my-theme.zip \
   --output ./preflight.json
