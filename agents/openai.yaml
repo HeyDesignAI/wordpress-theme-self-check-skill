@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordPress Theme Self-Check"
+  short_description: "Audit WordPress themes, address feedback, and verify releases"
+  default_prompt: "Use $wordpress-theme-self-check to audit this WordPress theme for manual review, document findings and evidence for each fix, and assess submission readiness."
