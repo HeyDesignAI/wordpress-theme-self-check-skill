@@ -47,11 +47,11 @@ Take the mobile menu. Version 1.1.14 passed the automated scan, and the menu loo
 
 | Submission | What we missed | What we check now |
 | --- | --- | --- |
-| [1.1.13](https://themes.trac.wordpress.org/ticket/291155) | A font file was missing, the Theme URI returned 404, and the skip link needed work. | Check local assets, open the links in the theme headers, and verify where keyboard focus lands. |
-| [1.1.14](https://themes.trac.wordpress.org/ticket/294117#comment:2) | Some background controls had no visible effect, and footer text was missing from translations. | Save settings, reload the public page, and inspect translated defaults. |
-| [1.1.15](https://themes.trac.wordpress.org/ticket/297594#comment:2) | The release lacked a translation template and used inconsistent license identifiers. | Inspect the translation template (POT) inside the ZIP and compare the license fields in `style.css` and `readme.txt`. |
+| 1.1.13 | A font file was missing, the Theme URI returned 404, and the skip link needed work. | Check local assets, open the links in the theme headers, and verify where keyboard focus lands. |
+| 1.1.14 | Some background controls had no visible effect, and footer text was missing from translations. | Save settings, reload the public page, and inspect translated defaults. |
+| 1.1.15 | The release lacked a translation template and used inconsistent license identifiers. | Inspect the translation template (POT) inside the ZIP and compare the license fields in `style.css` and `readme.txt`. |
 
-[Version 1.1.16](https://themes.trac.wordpress.org/ticket/301272) made it into the directory. We turned those review comments into checks we can repeat on every release. You can read the [review notes](references/review-lessons.md) or use the checklist below on your own theme.
+Version 1.1.16 made it into the directory. We turned those review comments into checks we can repeat on every release. You can read the [review notes](references/review-lessons.md) or use the checklist below on your own theme.
 
 ## Our submission checklist
 
