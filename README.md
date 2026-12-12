@@ -4,6 +4,10 @@ An agent skill by [HeyDesign AI](https://heydesign.ai) for preparing classic, bl
 
 Use it with any agent that supports the [Agent Skills](https://agentskills.io/) format, or [run the Python checker directly](#run-the-preflight-check-from-a-terminal). You can also follow [our submission checklist](#our-submission-checklist) on your own.
 
+## 60-second demo
+
+https://github.com/user-attachments/assets/393562e2-a15c-4022-a136-94a72e3d4251
+
 ## Quick install
 
 With Node.js, npm, and Git installed, run this command from your project root. Keep the skill outside the folder you package for WordPress.org.
